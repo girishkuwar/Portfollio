@@ -655,6 +655,7 @@ i a {
   font-family: "Sora", "Segoe UI", sans-serif;
   font-size: clamp(2rem, 4.2vw, 3rem);
   margin-bottom: 34px;
+  margin-top: 20px;
 }
 
 .projects-grid {
