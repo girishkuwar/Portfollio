@@ -12,6 +12,51 @@ navLinks.forEach((link) => {
 const menu = document.querySelector("#menu");
 const navlistR = document.querySelector(".navlist ul");
 
+const themeToggle = document.querySelector("#theme-toggle");
+let savedTheme = null;
+
+try {
+  savedTheme = localStorage.getItem("portfolio-theme");
+} catch (error) {
+  // The toggle still works for this page view when storage is unavailable.
+}
+
+if (savedTheme === "light") {
+  document.body.dataset.theme = "light";
+}
+
+function updateThemeToggle(theme) {
+  const isLight = theme === "light";
+  const label = isLight ? "Switch to dark mode" : "Switch to light mode";
+  const logo = document.querySelector("#logo");
+  themeToggle?.setAttribute("aria-label", label);
+  themeToggle?.setAttribute("title", label);
+  if (logo) logo.src = isLight ? "img/GSLOGO2.png" : "img/GSLOGO.png";
+
+  const icon = themeToggle?.querySelector("i");
+  const text = themeToggle?.querySelector("span");
+  if (icon) icon.className = `bx ${isLight ? "bx-moon" : "bx-sun"}`;
+  if (text) text.textContent = isLight ? "Dark mode" : "Light mode";
+}
+
+if (themeToggle) {
+  updateThemeToggle(document.body.dataset.theme || "dark");
+  themeToggle.addEventListener("click", () => {
+    const nextTheme = document.body.dataset.theme === "light" ? "dark" : "light";
+    if (nextTheme === "light") {
+      document.body.dataset.theme = "light";
+    } else {
+      delete document.body.dataset.theme;
+    }
+    try {
+      localStorage.setItem("portfolio-theme", nextTheme);
+    } catch (error) {
+      // Keep the selected theme for this page view when storage is unavailable.
+    }
+    updateThemeToggle(nextTheme);
+  });
+}
+
 if (menu && navlistR) {
   menu.addEventListener("click", () => {
     menu.classList.toggle("bx-x");

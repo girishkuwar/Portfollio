@@ -8,8 +8,26 @@
   --accent: #de2b33;
   --accent-alt: #c44a50;
   --edge: rgba(255, 255, 255, 0.18);
+  --nav-bg: rgba(8, 8, 8, 0.78);
+  --grid-line: rgba(255, 255, 255, 0.018);
   --radius: 18px;
   --shadow: 0 18px 45px rgba(0, 0, 0, 0.32);
+}
+
+body[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --bg-soft: #ffffff;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: rgba(255, 255, 255, 0.96);
+  --text: #20191a;
+  --muted: #5e5557;
+  --accent: #E96F40;
+  --accent-alt: #e28966;
+  --edge: rgba(45, 28, 30, 0.16);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --grid-line: rgba(35, 25, 26, 0.035);
+  --shadow: 0 18px 45px rgba(57, 34, 36, 0.1);
 }
 
 * {
@@ -25,6 +43,7 @@ html {
 
 body {
   overflow-x: hidden;
+  color-scheme: dark;
   background:
     radial-gradient(circle at 8% 12%, rgba(222, 43, 51, 0.05), transparent 38%),
     radial-gradient(circle at 88% 8%, rgba(196, 74, 80, 0.06), transparent 34%),
@@ -36,7 +55,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px), linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 38px 38px;
   pointer-events: none;
   z-index: -2;
@@ -68,8 +87,8 @@ nav {
   justify-content: space-between;
   padding: 10px 22px;
   backdrop-filter: blur(12px);
-  background: rgba(8, 8, 8, 0.78);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--edge);
 }
 
 .navlist .logo {
@@ -136,6 +155,39 @@ nav {
   display: none;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 9px 13px;
+  border: 1px solid var(--edge);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle i {
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 #menu {
   color: var(--text);
   font-size: 1.8rem;
@@ -169,6 +221,43 @@ nav {
   object-position: -85% center;
   transform: scale(1.04);
   filter: brightness(0.72) contrast(1.05) saturate(0.95);
+}
+
+body[data-theme="light"] {
+  background:
+    radial-gradient(circle at 8% 12%, rgba(222, 43, 51, 0.06), transparent 38%),
+    radial-gradient(circle at 88% 8%, rgba(196, 74, 80, 0.07), transparent 34%),
+    linear-gradient(140deg, #f8f6f6 0%, #f0eeee 46%, #faf8f8 100%);
+}
+
+body[data-theme="light"] .background-img {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  opacity: 1;
+  background: #070707 url("../img/DashboardBackground.webp") center/cover no-repeat;
+}
+
+body[data-theme="light"] .background-img::after {
+  background: radial-gradient(circle at 20% 20%, rgba(222, 43, 51, 0.035), transparent 40%);
+}
+
+body[data-theme="light"] .background-img video {
+  display: none;
+}
+
+body[data-theme="light"] .education-copy,
+body[data-theme="light"] .about-card,
+body[data-theme="light"] .project-card,
+body[data-theme="light"] .contact .row input,
+body[data-theme="light"] .contact textarea,
+body[data-theme="light"] .links i {
+  border-color: var(--edge);
+}
+
+body[data-theme="light"] .skills-card:hover {
+  background: var(--surface-strong);
 }
 
 section {
@@ -249,6 +338,12 @@ video {
   gap: 12px;
 }
 
+.links a {
+  display: inline-flex;
+  color: inherit;
+  text-decoration: none;
+}
+
 .links i {
   border: 1px solid rgba(255, 255, 255, 0.4);
   border-radius: 50%;
@@ -263,7 +358,13 @@ video {
   text-decoration: none;
 }
 
-i a {
+.links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.links a i {
   text-decoration: none !important;
 }
 
@@ -975,7 +1076,7 @@ i a {
     top: -500px;
     right: 50%;
     transform: translateX(50%);
-    background: rgba(10, 10, 10, 0.95);
+    background: var(--nav-bg);
     width: 100%;
     align-items: center;
     padding: 70px 0 26px;
@@ -989,6 +1090,16 @@ i a {
 
   .navlist ul.open {
     top: 0;
+  }
+
+  .theme-toggle {
+    margin-left: auto;
+    margin-right: 6px;
+    padding: 8px 10px;
+  }
+
+  .theme-toggle span {
+    display: none;
   }
 
   .hero {
