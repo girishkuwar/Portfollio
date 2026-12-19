@@ -47,9 +47,3 @@ This is a personal portfolio website built using **HTML**, **CSS**, and **JavaSc
 
 **Girish Kuwar**  
 GitHub: [https://github.com/girishkuwar](https://github.com/girishkuwar)
-
----
-
-## 📄 License
-
-This project is open source and available under the MIT License.
